@@ -59,7 +59,7 @@ Team  Rep 1      Rep 2      Rep 3      Rep 4      Rep 5      Rep 6   Rep 7
 
 **Objective:** `M × headcount + total cost`. The large M makes headcount strictly dominate, and cost breaks the tie between equal-headcount teams.
 
-**What made it solvable fast:** an early version took more than 7 minutes per solve. Two changes cut that to seconds. I put a tight upper bound on the number of SE slots, which shrinks the search space, and I aggregated the team-linking constraints instead of writing one per rep.
+**What made it solvable fast:** an early version took more than 7 minutes per solve. Three changes cut that to seconds. I put a tight upper bound on the number of SE slots, which shrinks the search space. I aggregated the team-linking constraints instead of writing one per rep. And I added symmetry breaking (filled slots are packed to the front), so the solver stops testing every relabeling of the same team.
 
 I built this with a generative AI coding assistant as a pair programmer. The AI was fast at writing Pyomo syntax. The modeling judgment was mine: which rules matter, what to bound, and why the first versions were slow.
 
